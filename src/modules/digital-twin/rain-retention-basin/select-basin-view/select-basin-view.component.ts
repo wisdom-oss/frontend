@@ -57,10 +57,10 @@ export class SelectBasinViewComponent {
       relativeTo: this.route,
       queryParams: { id: selectedBasin.id },
     });
-  }
+  };
 
   protected getLngLat(geometry: GeoJSON.Geometry) : LngLatLike {
     const center = centerOfMass(geometry).geometry.coordinates;
     return [center[0], center[1]]
-  }
+  };
 }

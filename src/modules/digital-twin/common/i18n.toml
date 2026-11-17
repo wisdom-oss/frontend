@@ -158,6 +158,14 @@ de = "Name"
 en = "Paved area"
 de = "Befestigte Fläche"
 
+[label.pipeDiameter]
+en = "Pipe Diameter"
+de = "Rohrdurchmesser"
+
+[label.pipeLength]
+en = "Pipe Length"
+de = "Rohrlänge"
+
 [label.rainAmount]
 en = "Rain Amount"
 de = "Regenmenge"

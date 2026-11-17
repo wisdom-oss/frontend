@@ -38,11 +38,43 @@ export class RrbDigitalTwinService extends api.service(URL) {
             validate: typia.createValidate<RrbDigitalTwinService.InflowSensorFeatureCollection>(),
         });
     };
+
+    fetchLatestInflows(basinId: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.Inflow[]> {
+        let parse = (inflows: RrbDigitalTwinService.Inflow[]): RrbDigitalTwinService.Inflow[]  => {
+            inflows.forEach((inflow) => {
+                inflow.timestamp = dayjs(inflow.timestamp);
+            });
+              
+            return inflows;
+        }; 
+
+        return api.resource({
+            url: `${URL}/v1/get-latest-inflows-of-basin?id=${basinId}`,
+            parse,
+            validate: typia.createValidate<RrbDigitalTwinService.Inflow[]>()
+        });
+    };
     
     fetchOutflowSensorsOfBasin(basinId: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.OutflowSensorFeatureCollection> {
         return api.resource({
             url: `${URL}/v1/get-outflow-sensors-of-basin?id=${basinId}`,
             validate: typia.createValidate<RrbDigitalTwinService.OutflowSensorFeatureCollection>(),
+        });
+    };
+
+    fetchLatestOutflows(basinId: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.Outflow[]> {
+        let parse = (outflows: RrbDigitalTwinService.Outflow[]): RrbDigitalTwinService.Outflow[]  => {
+            outflows.forEach((outflow) => {
+                outflow.timestamp = dayjs(outflow.timestamp);
+            });
+              
+            return outflows;
+        }; 
+
+        return api.resource({
+            url: `${URL}/v1/get-latest-outflows-of-basin?id=${basinId}`,
+            parse,
+            validate: typia.createValidate<RrbDigitalTwinService.Outflow[]>()
         });
     };
 
@@ -53,16 +85,19 @@ export class RrbDigitalTwinService extends api.service(URL) {
         });
     };
 
-    fetchLatestWaterLevel(sensorId: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.WaterLevel> {
-        let parse = (waterLevel: RrbDigitalTwinService.WaterLevel): RrbDigitalTwinService.WaterLevel  => {
-              waterLevel.timestamp = dayjs(waterLevel.timestamp);
-              return waterLevel;
-            }; 
+    fetchLatestWaterLevels(basinId: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.WaterLevel[]> {
+        let parse = (waterLevels: RrbDigitalTwinService.WaterLevel[]): RrbDigitalTwinService.WaterLevel[]  => {
+            waterLevels.forEach((waterLevel) => {
+                waterLevel.timestamp = dayjs(waterLevel.timestamp);
+            });
+              
+            return waterLevels;
+        }; 
 
         return api.resource({
-            url: `${URL}/v1/get-latest-water-level-of-sensor?id=${sensorId}`,
+            url: `${URL}/v1/get-latest-water-levels-of-basin?id=${basinId}`,
             parse,
-            validate: typia.createValidate<RrbDigitalTwinService.WaterLevel>()
+            validate: typia.createValidate<RrbDigitalTwinService.WaterLevel[]>()
         });
     };
 
@@ -73,14 +108,14 @@ export class RrbDigitalTwinService extends api.service(URL) {
         });
     };
 
-    fetchLatestRain(stationId: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.Rain> {
+    fetchLatestRain(basinId: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.Rain> {
         let parse = (rain: RrbDigitalTwinService.Rain): RrbDigitalTwinService.Rain  => {
-              rain.timestamp = dayjs(rain.timestamp);
-              return rain;
-            }; 
+            rain.timestamp = dayjs(rain.timestamp);
+            return rain;
+        }; 
 
         return api.resource({
-            url: `${URL}/v1/get-latest-rain-of-rain-station?id=${stationId}`,
+            url: `${URL}/v1/get-latest-rain-of-basin?id=${basinId}`,
             parse,
             validate: typia.createValidate<RrbDigitalTwinService.Rain>()
         });
@@ -141,6 +176,12 @@ export namespace RrbDigitalTwinService {
         };
     };
 
+    export type Inflow = {
+        inflowSensorId: number;
+        timestamp: Dayjs;
+        volume: number;
+    };
+
     export type ThrottleFeatureCollection = {
         type: "FeatureCollection";
         features: ThrottleFeature[];
@@ -177,6 +218,12 @@ export namespace RrbDigitalTwinService {
             type: string;
             unit: string;
         };
+    };
+
+    export type Outflow = {
+        outflowSensorId: number;
+        timestamp: Dayjs;
+        volume: number;
     };
 
     export type WaterLevelSensorFeatureCollection = {

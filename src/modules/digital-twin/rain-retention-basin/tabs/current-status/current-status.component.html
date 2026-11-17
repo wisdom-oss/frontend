@@ -7,7 +7,7 @@
         filename="RRB_Damme_Water.glb"
         [cam]="{x: -96, y: 40, z: 4}"
         [isSimulation]="false"
-        [(waterLevel)]="latestWaterLevel().level"
+        [waterLevel]="latestWaterLevels()[0]?.level ?? 0"
         [city]="city()"
         [name]="name()"
       />
@@ -104,9 +104,24 @@
                   5, '#FF0000',
                   '#FFFF00'
                 ],
-                'fill-opacity': 0.25
+                'fill-opacity': 0.33
               }"
+              (layerClick)="hoveredCatchmentArea() ? hoveredCatchmentArea.set(null) : hoveredCatchmentArea.set($any($event.features![0]!))"
             ></mgl-layer>
+            @if (hoveredCatchmentArea(); as catchmentArea) {
+              <mgl-popup 
+                [lngLat]="getLngLat(catchmentArea.geometry)" 
+                [closeButton]="false" 
+                [closeOnClick]="false"
+              >
+                <div class="py-1 px-2">
+                  <p class="has-text-weight-bold is-size-6">{{ catchmentArea.properties.name }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.catchmentArea</span>: {{ catchmentArea.properties.area }} ha</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.pavedArea</span>: {{ catchmentArea.properties.pavedArea }} ha</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.unpavedArea</span>: {{ catchmentArea.properties.unpavedArea }} ha</p>
+                </div>
+              </mgl-popup>
+            }
             <mgl-layer
               id="basin"
               type="fill"
@@ -133,7 +148,21 @@
                 'icon-size': 1.25,
                 'icon-allow-overlap': true
               }"
+              (layerMouseEnter)="hoveredInflowSensor.set($any($event.features![0]!))"
+              (layerMouseLeave)="hoveredInflowSensor.set(null)"
             ></mgl-layer>
+            @if (hoveredInflowSensor(); as inflowSensor) {
+              <mgl-popup 
+                [lngLat]="getLngLat(inflowSensor.geometry)" 
+                [closeButton]="false" 
+                [closeOnClick]="false"
+              >
+                <div class="py-1 px-2">
+                  <p class="has-text-weight-bold is-size-6">{{ inflowSensor.properties.name }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.description</span>: {{ inflowSensor.properties.type }}</p>
+                </div>
+              </mgl-popup>
+            }
             <mgl-layer
               id="throttles"
               type="line"
@@ -142,7 +171,22 @@
                 'line-color': '#000000',
                 'line-width': 2
               }"
+              (layerMouseEnter)="hoveredThrottle.set($any($event.features![0]!))"
+              (layerMouseLeave)="hoveredThrottle.set(null)"
             ></mgl-layer>
+            @if (hoveredThrottle(); as throttle) {
+              <mgl-popup 
+                [lngLat]="getLngLat(throttle.geometry)" 
+                [closeButton]="false" 
+                [closeOnClick]="false"
+              >
+                <div class="py-1 px-2">
+                  <p class="has-text-weight-bold is-size-6">{{ throttle.properties.name }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.pipeDiameter</span>: {{ throttle.properties.pipeDiameter }} m</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.pipeLength</span>: {{ throttle.properties.pipeLength }} m</p>
+                </div>
+              </mgl-popup>
+            }
             <mgl-layer
               id="outflow-sensors"
               type="symbol"
@@ -152,7 +196,21 @@
                 'icon-size': 1.25,
                 'icon-allow-overlap': true
               }"
+              (layerMouseEnter)="hoveredOutflowSensor.set($any($event.features![0]!))"
+              (layerMouseLeave)="hoveredOutflowSensor.set(null)"
             ></mgl-layer>
+            @if (hoveredOutflowSensor(); as outflowSensor) {
+              <mgl-popup 
+                [lngLat]="getLngLat(outflowSensor.geometry)" 
+                [closeButton]="false" 
+                [closeOnClick]="false"
+              >
+                <div class="py-1 px-2">
+                  <p class="has-text-weight-bold is-size-6">{{ outflowSensor.properties.name }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.description</span>: {{ outflowSensor.properties.type }}</p>
+                </div>
+              </mgl-popup>
+            }
             <mgl-layer
               id="water-level-sensors"
               type="symbol"
@@ -162,7 +220,21 @@
                 'icon-size': 1.25,
                 'icon-allow-overlap': true
               }"
+              (layerMouseEnter)="hoveredWaterLevelSensor.set($any($event.features![0]!))"
+              (layerMouseLeave)="hoveredWaterLevelSensor.set(null)"
             ></mgl-layer>
+            @if (hoveredWaterLevelSensor(); as waterLevelSensor) {
+              <mgl-popup 
+                [lngLat]="getLngLat(waterLevelSensor.geometry)" 
+                [closeButton]="false" 
+                [closeOnClick]="false"
+              >
+                <div class="py-1 px-2">
+                  <p class="has-text-weight-bold is-size-6">{{ waterLevelSensor.properties.name }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.description</span>: {{ waterLevelSensor.properties.type }}</p>
+                </div>
+              </mgl-popup>
+            }
             <mgl-layer
               id="rain-station"
               type="symbol"
@@ -172,7 +244,22 @@
                 'icon-size': 1.25,
                 'icon-allow-overlap': true
               }"
+              (layerMouseEnter)="hoveredRainStation.set($any($event.features![0]!))"
+              (layerMouseLeave)="hoveredRainStation.set(null)"
             ></mgl-layer>
+            @if (hoveredRainStation(); as rainStation) {
+              <mgl-popup 
+                [lngLat]="getLngLat(rainStation.geometry)" 
+                [closeButton]="false" 
+                [closeOnClick]="false"
+              >
+                <div class="py-1 px-2">
+                  <p class="has-text-weight-bold is-size-6">{{ rainStation.properties.name }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.city</span>: {{ rainStation.properties.city }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.description</span>: {{ rainStation.properties.type }}</p>
+                </div>
+              </mgl-popup>
+            }
           </mgl-map>
         </div>
       </div>
@@ -257,14 +344,14 @@
       <ng-icon name="remixHome8Line" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
         <p><span translate>digitalTwin.label.pavedArea</span>:</p>
-        <p> - ha</p>
+        <p>{{ pavedArea() }} ha</p>
       </div>
     </div>
     <div class="is-flex is-flex-direction-row">
       <ng-icon name="remixTreeLine" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
         <p><span translate>digitalTwin.label.unpavedArea</span>:</p>
-        <p> -  ha</p>
+        <p>{{ unpavedArea() }} ha</p>
       </div>
     </div>
   </div>
@@ -278,6 +365,7 @@
   <p class="is-size-4 m-4" translate>digitalTwin.header.waterLevel</p>
 
   @for (waterLevelSensor of waterLevelSensors().features; track waterLevelSensor.id) {
+    @let latestWaterLevel = this.getLatestWaterLevel(waterLevelSensor.id);
     <div class="grid is-col-min-10">
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixInfoCardLine" size="2.5rem" class="mx-4" />
@@ -290,14 +378,14 @@
         <ng-icon name="remixTimeLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
           <p><span translate>digitalTwin.label.time</span>:</p>
-          <p>{{ latestWaterLevel().timestamp.format("DD.MM.YY, HH:mm") }}</p>
+          <p>{{ latestWaterLevel()?.timestamp.format("DD.MM.YY, HH:mm") }}</p>
         </div>
       </div>
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixContrastDrop2Line" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
           <p><span translate>digitalTwin.label.level</span> / <span translate>digitalTwin.label.volume</span>:</p>
-        <p>{{ latestWaterLevel().level }} {{ waterLevelSensor.properties.unit }} / {{ latestWaterLevel().volume }} m³</p>
+        <p>{{ latestWaterLevel()?.level }} {{ waterLevelSensor.properties.unit }} / {{ latestWaterLevel()?.volume }} m³</p>
         </div>
       </div>
     </div>
@@ -331,6 +419,7 @@
   <p class="is-size-4 m-4" translate>digitalTwin.header.inflow</p>
   
   @for (inflowSensor of inflowSensors().features; track inflowSensor.id) {
+    @let latestInflow = this.getLatestInflow(inflowSensor.id);
     <div class="grid is-col-min-10">
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixInfoCardLine" size="2.5rem" class="mx-4" />
@@ -343,14 +432,14 @@
         <ng-icon name="remixTimeLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
           <p><span translate>digitalTwin.label.time</span>:</p>
-          <p> - </p>
+          <p> {{ latestInflow()?.timestamp.format("DD.MM.YY, HH:mm") }} </p>
         </div>
       </div>
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixExchangeLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
           <p><span translate>digitalTwin.label.flowRate</span>:</p>
-          <p> - {{ inflowSensor.properties.unit }}</p>
+          <p> {{ latestInflow()?.volume }} {{ inflowSensor.properties.unit }}</p>
         </div>
       </div>
     </div>
@@ -359,6 +448,7 @@
   <p class="is-size-4 m-4" translate>digitalTwin.header.outflow</p>
   
   @for (outflowSensor of outflowSensors().features; track outflowSensor.id) {
+    @let latestOutflow = this.getLatestOutflow(outflowSensor.id);
     <div class="grid is-col-min-10">
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixInfoCardLine" size="2.5rem" class="mx-4" />
@@ -371,14 +461,14 @@
         <ng-icon name="remixTimeLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
           <p><span translate>digitalTwin.label.time</span>:</p>
-          <p> - </p>
+          <p> {{ latestOutflow()?.timestamp.format("DD.MM.YY, HH:mm") }} </p>
         </div>
       </div>
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixExchangeLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
           <p><span translate>digitalTwin.label.flowRate</span>:</p>
-          <p> - {{ outflowSensor.properties.unit }}</p>
+          <p> {{ latestOutflow()?.volume }} {{ outflowSensor.properties.unit }}</p>
         </div>
       </div>
     </div>

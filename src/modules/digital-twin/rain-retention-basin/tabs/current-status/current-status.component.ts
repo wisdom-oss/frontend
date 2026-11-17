@@ -3,6 +3,7 @@ import {
   inject,
   Component,
   Signal,
+  signal,
 } from "@angular/core";
 import {toSignal} from "@angular/core/rxjs-interop";
 import {RouterLinkActive, RouterLink, ActivatedRoute} from "@angular/router";
@@ -27,9 +28,9 @@ import {
 } from "@ng-icons/remixicon";
 import {TranslateDirective} from "@ngx-translate/core";
 import {ChartData} from "chart.js";
-import {StyleSpecification} from "maplibre-gl";
+import {LngLatLike, StyleSpecification} from "maplibre-gl";
 import { map } from "rxjs";
-import { MapComponent, GeoJSONSourceComponent, LayerComponent } from "@maplibre/ngx-maplibre-gl";
+import { MapComponent, GeoJSONSourceComponent, LayerComponent, PopupComponent } from "@maplibre/ngx-maplibre-gl";
 
 import colorful from "../../../../../assets/map/styles/colorful.json";
 import {CarouselComponent} from "../../../common/carousel/carousel.component";
@@ -37,6 +38,7 @@ import {ChartComponent} from "../../../common/chart/chart.component";
 import {ModelViewComponent} from "../../model-view/model-view.component";
 import {RrbDigitalTwinService} from "../../../../../api/rrb-digital-twin.service";
 import {RainRetentionBasinService} from "../../rain-retention-basin.service";
+import { centerOfMass } from "@turf/turf";
 
 @Component({
   selector: "rrb-current-status",
@@ -50,8 +52,9 @@ import {RainRetentionBasinService} from "../../rain-retention-basin.service";
     RouterLinkActive,
     MapComponent,
     GeoJSONSourceComponent,
-    LayerComponent
-],
+    LayerComponent,
+    PopupComponent,
+  ],
   templateUrl: "./current-status.component.html",
   styleUrl: "./current-status.component.scss",
   providers: [
@@ -93,19 +96,34 @@ export class CurrentStatusComponent {
 
   readonly basin: Signal<RrbDigitalTwinService.BasinFeature | undefined> = computed(() => this.rrb.getBasinById(this.basinId()));
 
-  readonly catchmentAreas: Signal<RrbDigitalTwinService.CatchmentAreaFeatureCollection> = this.rrb.getCatchmentAreas("1");
+  readonly catchmentAreas: Signal<RrbDigitalTwinService.CatchmentAreaFeatureCollection> = this.rrb.getCatchmentAreas(this.basinId());
+  protected hoveredCatchmentArea = signal<RrbDigitalTwinService.CatchmentAreaFeature | null>(null);
+
   readonly catchmentAreasPolygons: Signal<RrbDigitalTwinService.CatchmentAreaFeatureCollection> = computed(() => this.splitGeometryCollection(this.catchmentAreas(), ["Polygon", "MultiPolygon"]));
   readonly catchmentAreasLineStrings: Signal<RrbDigitalTwinService.CatchmentAreaFeatureCollection> = computed(() => this.splitGeometryCollection(this.catchmentAreas(), ["LineString", "MultiLineString"]));
-  readonly inflowSensors: Signal<RrbDigitalTwinService.InflowSensorFeatureCollection> = this.rrb.getInflowSensors("1");
+  
+  readonly inflowSensors: Signal<RrbDigitalTwinService.InflowSensorFeatureCollection> = this.rrb.getInflowSensors(this.basinId());
+  protected hoveredInflowSensor = signal<RrbDigitalTwinService.InflowSensorFeature | null>(null);
 
-  readonly throttles: Signal<RrbDigitalTwinService.ThrottleFeatureCollection> = this.rrb.getThrottles("1");
-  readonly outflowSensors: Signal<RrbDigitalTwinService.OutflowSensorFeatureCollection> = this.rrb.getOutflowSensors("1");
+  readonly latestInflows: Signal<RrbDigitalTwinService.Inflow[]> = this.rrb.getLatestInflows(this.basinId());
 
-  readonly waterLevelSensors: Signal<RrbDigitalTwinService.WaterLevelSensorFeatureCollection> = this.rrb.getWaterLevelSensors("1");
-  readonly latestWaterLevel: Signal<RrbDigitalTwinService.WaterLevel> = this.rrb.getLatestWaterLevel("1");
+  readonly throttles: Signal<RrbDigitalTwinService.ThrottleFeatureCollection> = this.rrb.getThrottles(this.basinId());
+  protected hoveredThrottle = signal<RrbDigitalTwinService.ThrottleFeature | null>(null);
 
-  readonly rainStation: Signal<RrbDigitalTwinService.RainStationFeature> = this.rrb.getNearestRainStation("1");
-  readonly latestRain: Signal<RrbDigitalTwinService.Rain> = this.rrb.getLatestRain("1056");
+  readonly outflowSensors: Signal<RrbDigitalTwinService.OutflowSensorFeatureCollection> = this.rrb.getOutflowSensors(this.basinId());
+  protected hoveredOutflowSensor = signal<RrbDigitalTwinService.OutflowSensorFeature | null>(null);
+
+  readonly latestOutflows: Signal<RrbDigitalTwinService.Outflow[]> = this.rrb.getLatestOutflows(this.basinId());
+
+  readonly waterLevelSensors: Signal<RrbDigitalTwinService.WaterLevelSensorFeatureCollection> = this.rrb.getWaterLevelSensors(this.basinId());
+  protected hoveredWaterLevelSensor = signal<RrbDigitalTwinService.WaterLevelSensorFeature | null>(null);
+
+  readonly latestWaterLevels: Signal<RrbDigitalTwinService.WaterLevel[]> = this.rrb.getLatestWaterLevels(this.basinId());
+
+  readonly rainStation: Signal<RrbDigitalTwinService.RainStationFeature> = this.rrb.getNearestRainStation(this.basinId());
+  protected hoveredRainStation = signal<RrbDigitalTwinService.RainStationFeature | null>(null);
+
+  readonly latestRain: Signal<RrbDigitalTwinService.Rain> = this.rrb.getLatestRain(this.basinId());
 
   readonly city = computed (() => this.basin()?.properties.city ?? "");
   readonly name = computed (() => this.basin()?.properties.name ?? "");
@@ -181,5 +199,22 @@ export class CurrentStatusComponent {
     }
 
     return Math.round(sum * 100) / 100;
-  }
+  };
+
+  getLatestWaterLevel(sensorId: string) : Signal<RrbDigitalTwinService.WaterLevel | undefined> {
+    return computed(() => this.latestWaterLevels().find((waterLevel) => waterLevel.waterLevelSensorId.toString() === sensorId));
+  };
+
+  getLatestInflow(sensorId: string) : Signal<RrbDigitalTwinService.Inflow | undefined> {
+    return computed(() => this.latestInflows().find((inflow) => inflow.inflowSensorId.toString() === sensorId));
+  };
+
+  getLatestOutflow(sensorId: string) : Signal<RrbDigitalTwinService.Outflow | undefined> {
+    return computed(() => this.latestOutflows().find((outflow) => outflow.outflowSensorId.toString() === sensorId));
+  };
+
+  protected getLngLat(geometry: GeoJSON.Geometry) : LngLatLike {
+    const center = centerOfMass(geometry).geometry.coordinates;
+    return [center[0], center[1]]
+  };
 }
