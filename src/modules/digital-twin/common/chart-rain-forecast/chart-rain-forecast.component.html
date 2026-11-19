@@ -1,0 +1,54 @@
+<div>
+  <p class="is-size-3 m-4" translate>digitalTwin.header.rainForecast</p>
+  <ng-container chart>
+    <div class="is-fullwidth p-4">
+      <div class="is-fullwidth" style="height: 22rem">
+        @let options = {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              grid: {
+                display: true,
+              },
+            },
+            y: {
+              grid: {
+                display: false,
+              },
+              title: {
+                display: true,
+                text: 'mm',
+              },
+              beginAtZero: true,
+              suggestedMax: 5,
+              },
+              y1: {
+                position: 'right',
+                grid: {
+                  display: false,
+                },
+                title: {
+                  display: true,
+                  text: '%',
+                },
+                beginAtZero: true,
+                suggestedMax: 100,
+              },
+            },
+          plugins: {
+            legend: {
+              position: $any('top'),
+            },
+          },
+        };
+        <canvas
+          baseChart
+          class="is-fullheight is-fullwidth"
+          [data]="chartData()"
+          [options]="options"
+        ></canvas>
+      </div>
+    </div>
+  </ng-container>
+</div>

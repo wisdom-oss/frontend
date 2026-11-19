@@ -26,7 +26,7 @@ import {
   remixTreeLine,
   remixWaterPercentLine,
 } from "@ng-icons/remixicon";
-import {TranslateDirective} from "@ngx-translate/core";
+import {TranslateDirective, TranslateService} from "@ngx-translate/core";
 import {ChartData} from "chart.js";
 import {LngLatLike, StyleSpecification} from "maplibre-gl";
 import { map } from "rxjs";
@@ -34,11 +34,12 @@ import { MapComponent, GeoJSONSourceComponent, LayerComponent, PopupComponent } 
 
 import colorful from "../../../../../assets/map/styles/colorful.json";
 import {CarouselComponent} from "../../../common/carousel/carousel.component";
-import {ChartComponent} from "../../../common/chart/chart.component";
 import {ModelViewComponent} from "../../model-view/model-view.component";
 import {RrbDigitalTwinService} from "../../../../../api/rrb-digital-twin.service";
 import {RainRetentionBasinService} from "../../rain-retention-basin.service";
 import { centerOfMass } from "@turf/turf";
+import dayjs from "dayjs";
+import { ChartRainForecastComponent } from "../../../common/chart-rain-forecast/chart-rain-forecast.component";
 
 @Component({
   selector: "rrb-current-status",
@@ -47,14 +48,14 @@ import { centerOfMass } from "@turf/turf";
     NgIconComponent,
     CarouselComponent,
     ModelViewComponent,
-    ChartComponent,
     RouterLink,
     RouterLinkActive,
     MapComponent,
     GeoJSONSourceComponent,
     LayerComponent,
     PopupComponent,
-  ],
+    ChartRainForecastComponent,
+],
   templateUrl: "./current-status.component.html",
   styleUrl: "./current-status.component.scss",
   providers: [
@@ -81,6 +82,7 @@ import { centerOfMass } from "@turf/turf";
 export class CurrentStatusComponent {
   private rrb= inject(RainRetentionBasinService);
   private route = inject(ActivatedRoute);
+  private translateService = inject(TranslateService);
 
   protected style = colorful as any as StyleSpecification;
 
@@ -132,26 +134,65 @@ export class CurrentStatusComponent {
   readonly pavedArea: Signal<number> = computed(() => this.getSumOfArea(this.catchmentAreas(), "paved"));
   readonly unpavedArea: Signal<number> = computed(() => this.getSumOfArea(this.catchmentAreas(), "unpaved"));
 
-  dataCurrentForecast: ChartData<"bar", {x: string; y: number}[]> = {
-    datasets: [
+  private startOfToday = dayjs().set('h', 0).set('m', 0).set('s', 0);
+  private endOfToday = dayjs().set('h', 23).set('m', 59).set('s', 59);
+
+  readonly rainForecasts: Signal<RrbDigitalTwinService.RainForecast[]> = this.rrb.getRainForecasts(this.basinId(), 
+    this.startOfToday.format('YYYY-MM-DDTHH:mm:ss'), this.endOfToday.format('YYYY-MM-DDTHH:mm:ss'), '1hour');
+
+  protected rainForecastData = computed(() => this.transformRainForecasts(this.rainForecasts()));
+
+  private transformRainForecasts(rainForecasts: RrbDigitalTwinService.RainForecast[]) : ChartData<'bar'|'line', {x: string; y: number}[]> {
+    const datasets = rainForecasts.flatMap((rainForecast, index) => {
+
+    const precipitation = rainForecast.rainForecastHourly.map((values) => ({
+      x: values.timestamp.format('DD.MM, HH:mm'),
+      y: values.precipitation
+    }));
+
+    const probability = rainForecast.rainForecastHourly.map((values) => ({
+      x: values.timestamp.format('DD.MM, HH:mm'),
+      y: values.probability
+    }));
+
+    return [
       {
-        data: [
-          {x: "16:00", y: 0},
-          {x: "16:15", y: 0},
-          {x: "16:30", y: 3},
-          {x: "16:45", y: 2},
-          {x: "17:00", y: 0},
-          {x: "17:15", y: 0},
-          {x: "17:30", y: 6},
-          {x: "17:45", y: 8},
-        ],
-        parsing: {
-          xAxisKey: "x",
-          yAxisKey: "y",
-        },
+        type: 'bar' as const,
+        data: precipitation,
+        label: `${this.translateService.instant('digitalTwin.chart.rainForecast')} ${rainForecast.modelrunTime.format('DD.MM')}`,
+        yAxisID: 'y',
+        backgroundColor: this.getColorByIndex(index),
       },
-    ],
-  };
+      {
+        type: 'line' as const,
+        data: probability,
+        label: `${this.translateService.instant('digitalTwin.chart.probability')}`,
+        yAxisID: 'y1',
+        backgroundColor: this.getColorByIndex(index),
+      }];
+    });
+    
+    return {
+      datasets: datasets
+    }
+  }
+
+  private getColorByIndex(index: number): string {
+    switch (index) {
+      case 0:
+        return '#0088AA';
+      case 1:
+        return '#00AA88';
+      case 2:
+        return '#AA0088';
+      case 3:
+        return '#AA8800';
+      case 4:
+        return '#88AA00';
+      default:
+        return '#8800AA';
+    }
+  }
 
   private splitGeometryCollection(catchmentAreas: RrbDigitalTwinService.CatchmentAreaFeatureCollection, types: string[]) : RrbDigitalTwinService.CatchmentAreaFeatureCollection {
     let result: RrbDigitalTwinService.CatchmentAreaFeature[]= [];

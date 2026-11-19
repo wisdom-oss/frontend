@@ -147,4 +147,18 @@ export class RainRetentionBasinService {
             }),
         );
     };
+
+    getRainForecasts(basinId: string, startTime: string, endTime: string, bucket: string) {
+        return signals.mapTo(this.rrb.fetchRainForecastsOfBasin(basinId, startTime, endTime, bucket),
+            (forecasts): RrbDigitalTwinService.RainForecast[] => {
+                return (forecasts ?? []).map(forecast => ({
+                    rainStationId: forecast?.rainStationId ?? 0,
+                    modelrunTime: forecast?.modelrunTime ?? dayjs(),
+                    precipitationUnit: forecast?.precipitationUnit ?? "",
+                    probabilityUnit: forecast?.probabilityUnit ?? "",
+                    rainForecastHourly: forecast?.rainForecastHourly ?? []
+                }));
+            }
+        );
+    };
 }

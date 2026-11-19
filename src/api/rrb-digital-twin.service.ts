@@ -120,6 +120,26 @@ export class RrbDigitalTwinService extends api.service(URL) {
             validate: typia.createValidate<RrbDigitalTwinService.Rain>()
         });
     };
+
+    fetchRainForecastsOfBasin(basinId: api.RequestSignal<string>, startTime: api.RequestSignal<string>, 
+        endTime: api.RequestSignal<string>, bucket: api.RequestSignal<string>
+    ): api.Signal<RrbDigitalTwinService.RainForecast[]> {
+        let parse = (rainForecasts: RrbDigitalTwinService.RainForecast[]): RrbDigitalTwinService.RainForecast[]  => {
+            rainForecasts.forEach((rainForecast) => {
+                rainForecast.modelrunTime = dayjs(rainForecast.modelrunTime);
+                rainForecast.rainForecastHourly.forEach((rainForecastHourly) => {
+                    rainForecastHourly.timestamp = dayjs(rainForecastHourly.timestamp);
+                });
+            });
+            return rainForecasts;
+        };
+
+        return api.resource({
+            url: `${URL}/v1/get-rain-forecasts-of-basin?id=${basinId}&start_time=${startTime}&end_time=${endTime}&bucket=${bucket}`,
+            parse,
+            validate: typia.createValidate<RrbDigitalTwinService.RainForecast[]>()
+        });
+    };
 }
 
 export namespace RrbDigitalTwinService {
@@ -266,5 +286,19 @@ export namespace RrbDigitalTwinService {
         rainStationId: number;
         timestamp: Dayjs;
         value: number;
+    };
+
+    export type RainForecast = {
+        rainStationId: number;
+        modelrunTime: Dayjs;
+        precipitationUnit: string;
+        probabilityUnit: string;
+        rainForecastHourly: RainForecastHourly[];
+    };
+
+    export type RainForecastHourly = {
+        timestamp: Dayjs;
+        precipitation: number;
+        probability: number;
     };
 }

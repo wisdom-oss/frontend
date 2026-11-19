@@ -42,6 +42,14 @@ de = "Halbautomatisch"
 en = "Start Simulation"
 de = "Simulation starten"
 
+[chart.probability]
+en = "Probability"
+de = "Wahrscheinlichkeit"
+
+[chart.rainForecast]
+en = "Rain Forecast from"
+de = "Regenvorhersage vom"
+
 [display.module.rrb]
 en = "Rain Retention Basin"
 de = "Regenrückhaltebecken"

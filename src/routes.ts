@@ -54,12 +54,12 @@ export const routes: Routes = [
         path: "oowv/water-demand-prediction2",
         component: WaterDemandPrediction2Component,
       },
-      {
+      /**{
         path: "digital-twin/braintank",
         component: BraintankComponent,
         canActivate: [permissionsGuard(...DIGITAL_TWIN_SCOPES)],
         children: braintankRoutes,
-      },
+      },**/
       {
         path: "digital-twin/rain-retention-basin",
         component: RainRetentionBasinComponent,

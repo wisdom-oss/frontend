@@ -206,7 +206,7 @@ export function sidebar(): readonly SidebarEntry[] {
       category: "core.sidebar.category.digital-twin",
       icon: {remixSwap2Line},
       modules: [
-        {
+        /**{
           module: "b:rainTank",
           icon: {remixBnbLine},
           link: "/digital-twin/braintank",
@@ -216,7 +216,7 @@ export function sidebar(): readonly SidebarEntry[] {
             const auth = inject(AuthService);
             return computed(() => auth.scopes().has(...DIGITAL_TWIN_SCOPES));
           },
-        },
+        },**/
         {
           module: "digitalTwin.display.module.rrb",
           icon: {remixHeavyShowersLine},
