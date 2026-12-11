@@ -121,10 +121,12 @@ export class RrbDigitalTwinService extends api.service(URL) {
         });
     };
 
-    fetchRainForecastsOfBasin(basinId: api.RequestSignal<string>, startTime: api.RequestSignal<string>, 
-        endTime: api.RequestSignal<string>, bucket: api.RequestSignal<string>
-    ): api.Signal<RrbDigitalTwinService.RainForecast[]> {
-        let parse = (rainForecasts: RrbDigitalTwinService.RainForecast[]): RrbDigitalTwinService.RainForecast[]  => {
+    fetchRainForecastsOfBasin(basinId: api.RequestSignal<string>, timezone: api.RequestSignal<string>, date: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.RainForecast[]> {
+        let parse = (rainForecasts: RrbDigitalTwinService.RainForecast[] | null): RrbDigitalTwinService.RainForecast[]  => {
+            if (!rainForecasts) {
+                return [];
+            }
+
             rainForecasts.forEach((rainForecast) => {
                 rainForecast.modelrunTime = dayjs(rainForecast.modelrunTime);
                 rainForecast.rainForecastHourly.forEach((rainForecastHourly) => {
@@ -135,7 +137,7 @@ export class RrbDigitalTwinService extends api.service(URL) {
         };
 
         return api.resource({
-            url: `${URL}/v1/get-rain-forecasts-of-basin?id=${basinId}&start_time=${startTime}&end_time=${endTime}&bucket=${bucket}`,
+            url: `${URL}/v1/get-rain-forecasts-of-basin?id=${basinId}&timezone=${timezone}&date=${date}`,
             parse,
             validate: typia.createValidate<RrbDigitalTwinService.RainForecast[]>()
         });

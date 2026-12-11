@@ -116,9 +116,9 @@
               >
                 <div class="py-1 px-2">
                   <p class="has-text-weight-bold is-size-6">{{ catchmentArea.properties.name }}</p>
-                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.catchmentArea</span>: {{ catchmentArea.properties.area }} ha</p>
-                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.pavedArea</span>: {{ catchmentArea.properties.pavedArea }} ha</p>
-                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.unpavedArea</span>: {{ catchmentArea.properties.unpavedArea }} ha</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.catchmentArea'"></span>: {{ catchmentArea.properties.area }} ha</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.pavedArea'"></span>: {{ catchmentArea.properties.pavedArea }} ha</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.unpavedArea'"></span>: {{ catchmentArea.properties.unpavedArea }} ha</p>
                 </div>
               </mgl-popup>
             }
@@ -159,7 +159,7 @@
               >
                 <div class="py-1 px-2">
                   <p class="has-text-weight-bold is-size-6">{{ inflowSensor.properties.name }}</p>
-                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.description</span>: {{ inflowSensor.properties.type }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.description'"></span>: {{ inflowSensor.properties.type }}</p>
                 </div>
               </mgl-popup>
             }
@@ -182,8 +182,8 @@
               >
                 <div class="py-1 px-2">
                   <p class="has-text-weight-bold is-size-6">{{ throttle.properties.name }}</p>
-                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.pipeDiameter</span>: {{ throttle.properties.pipeDiameter }} m</p>
-                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.pipeLength</span>: {{ throttle.properties.pipeLength }} m</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.pipeDiameter'"></span>: {{ throttle.properties.pipeDiameter }} m</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.pipeLength'"></span>: {{ throttle.properties.pipeLength }} m</p>
                 </div>
               </mgl-popup>
             }
@@ -207,7 +207,7 @@
               >
                 <div class="py-1 px-2">
                   <p class="has-text-weight-bold is-size-6">{{ outflowSensor.properties.name }}</p>
-                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.description</span>: {{ outflowSensor.properties.type }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.description'"></span>: {{ outflowSensor.properties.type }}</p>
                 </div>
               </mgl-popup>
             }
@@ -231,7 +231,7 @@
               >
                 <div class="py-1 px-2">
                   <p class="has-text-weight-bold is-size-6">{{ waterLevelSensor.properties.name }}</p>
-                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.description</span>: {{ waterLevelSensor.properties.type }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.description'"></span>: {{ waterLevelSensor.properties.type }}</p>
                 </div>
               </mgl-popup>
             }
@@ -255,8 +255,8 @@
               >
                 <div class="py-1 px-2">
                   <p class="has-text-weight-bold is-size-6">{{ rainStation.properties.name }}</p>
-                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.city</span>: {{ rainStation.properties.city }}</p>
-                  <p class="has-text-weight-semi-bold is-size-7"><span translate>digitalTwin.label.description</span>: {{ rainStation.properties.type }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.city'"></span>: {{ rainStation.properties.city }}</p>
+                  <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.description'"></span>: {{ rainStation.properties.type }}</p>
                 </div>
               </mgl-popup>
             }
@@ -288,19 +288,19 @@
             size="1.5rem"
             class="mr-2"
           />
-          <span translate>digitalTwin.button.model</span>
+          <span [translate]="'digitalTwin.button.model'"></span>
         </a>
       </li>
       <li routerLinkActive="is-active">
         <a routerLink="../map" queryParamsHandling="preserve">
           <ng-icon name="remixMap2Fill" size="1.5rem" class="mr-2" />
-          <span translate>digitalTwin.button.map</span>
+          <span [translate]="'digitalTwin.button.map'"></span>
         </a>
       </li>
       <li routerLinkActive="is-active">
         <a routerLink="../pictures" queryParamsHandling="preserve">
           <ng-icon name="remixImageFill" size="1.5rem" class="mr-2" />
-          <span translate>digitalTwin.button.pictures</span>
+          <span [translate]="'digitalTwin.button.pictures'"></span>
         </a>
       </li>
     </ul>
@@ -310,47 +310,47 @@
 <hr />
 
 <div>
-  <p class="is-size-3 m-4" translate>digitalTwin.header.features</p>
+  <p class="is-size-3 m-4" [translate]="'digitalTwin.header.features'"></p>
   <div class="grid is-col-min-10">
     <div class="is-flex is-flex-direction-row">
       <ng-icon name="remixInfoCardLine" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
-        <p><span translate>digitalTwin.label.name</span>:</p>
+        <p><span [translate]="'digitalTwin.label.name'"></span>:</p>
         <p>{{ name() }}</p>
       </div>
     </div>
     <div class="is-flex is-flex-direction-row">
       <ng-icon name="remixCommunityLine" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
-        <p><span translate>digitalTwin.label.city</span>:</p>
+        <p><span [translate]="'digitalTwin.label.city'"></span>:</p>
         <p>{{ city() }}</p>
       </div>
     </div>
     <div class="is-flex is-flex-direction-row">
       <ng-icon name="remixBox2Line" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
-        <p><span translate>digitalTwin.label.retentionVolume</span>:</p>
+        <p><span [translate]="'digitalTwin.label.retentionVolume'"></span>:</p>
         <p>{{ volume() }} m³</p>
       </div>
     </div>
     <div class="is-flex is-flex-direction-row">
       <ng-icon name="remixCollageLine" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
-        <p><span translate>digitalTwin.label.catchmentArea</span>:</p>
+        <p><span [translate]="'digitalTwin.label.catchmentArea'"></span>:</p>
         <p>{{ catchmentArea() }} ha</p>
       </div>
     </div>
     <div class="is-flex is-flex-direction-row">
       <ng-icon name="remixHome8Line" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
-        <p><span translate>digitalTwin.label.pavedArea</span>:</p>
+        <p><span [translate]="'digitalTwin.label.pavedArea'"></span>:</p>
         <p>{{ pavedArea() }} ha</p>
       </div>
     </div>
     <div class="is-flex is-flex-direction-row">
       <ng-icon name="remixTreeLine" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
-        <p><span translate>digitalTwin.label.unpavedArea</span>:</p>
+        <p><span [translate]="'digitalTwin.label.unpavedArea'"></span>:</p>
         <p>{{ unpavedArea() }} ha</p>
       </div>
     </div>
@@ -360,9 +360,9 @@
 <hr />
 
 <div>
-  <p class="is-size-3 m-4" translate>digitalTwin.header.currentValues</p>
+  <p class="is-size-3 m-4" [translate]="'digitalTwin.header.currentValues'"></p>
 
-  <p class="is-size-4 m-4" translate>digitalTwin.header.waterLevel</p>
+  <p class="is-size-4 m-4" [translate]="'digitalTwin.header.waterLevel'"></p>
 
   @for (waterLevelSensor of waterLevelSensors().features; track waterLevelSensor.id) {
     @let latestWaterLevel = this.getLatestWaterLevel(waterLevelSensor.id);
@@ -370,53 +370,53 @@
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixInfoCardLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
-          <p><span translate>digitalTwin.label.description</span>:</p>
+          <p><span [translate]="'digitalTwin.label.description'"></span>:</p>
           <p>{{ waterLevelSensor.properties.name }} ({{ waterLevelSensor.properties.type }})</p>
         </div>
       </div>
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixTimeLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
-          <p><span translate>digitalTwin.label.time</span>:</p>
+          <p><span [translate]="'digitalTwin.label.time'"></span>:</p>
           <p>{{ latestWaterLevel()?.timestamp.format("DD.MM.YY, HH:mm") }}</p>
         </div>
       </div>
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixContrastDrop2Line" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
-          <p><span translate>digitalTwin.label.level</span> / <span translate>digitalTwin.label.volume</span>:</p>
-        <p>{{ latestWaterLevel()?.level }} {{ waterLevelSensor.properties.unit }} / {{ latestWaterLevel()?.volume }} m³</p>
+          <p><span [translate]="'digitalTwin.label.level'"></span> / <span [translate]="'digitalTwin.label.volume'"></span>:</p>
+          <p>{{ latestWaterLevel()?.level }} {{ waterLevelSensor.properties.unit }} / {{ latestWaterLevel()?.volume }} m³</p>
         </div>
       </div>
     </div>
   }
 
-  <p class="is-size-4 m-4" translate>digitalTwin.header.precipitation</p>
+  <p class="is-size-4 m-4" [translate]="'digitalTwin.header.precipitation'"></p>
   <div class="grid is-col-min-10">
     <div class="is-flex is-flex-direction-row">
       <ng-icon name="remixInfoCardLine" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
-        <p><span translate>digitalTwin.label.description</span>:</p>
+        <p><span [translate]="'digitalTwin.label.description'"></span>:</p>
         <p>{{ rainStation().properties.name }} ({{ rainStation().properties.type }})</p>
       </div>
     </div>
     <div class="is-flex is-flex-direction-row">
       <ng-icon name="remixTimeLine" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
-        <p><span translate>digitalTwin.label.time</span>:</p>
+        <p><span [translate]="'digitalTwin.label.time'"></span>:</p>
         <p>{{ latestRain().timestamp.format("DD.MM.YY, HH:mm") }}</p>
       </div>
     </div>
     <div class="is-flex is-flex-direction-row">
       <ng-icon name="remixShowersLine" size="2.5rem" class="mx-4" />
       <div class="is-flex is-flex-direction-column is-justify-content-center">
-        <p><span translate>digitalTwin.label.rainAmount</span>:</p>
+        <p><span [translate]="'digitalTwin.label.rainAmount'"></span>:</p>
         <p>{{ latestRain().value }} {{ rainStation().properties.unit }}</p>
       </div>
     </div>
   </div>
 
-  <p class="is-size-4 m-4" translate>digitalTwin.header.inflow</p>
+  <p class="is-size-4 m-4" [translate]="'digitalTwin.header.inflow'"></p>
   
   @for (inflowSensor of inflowSensors().features; track inflowSensor.id) {
     @let latestInflow = this.getLatestInflow(inflowSensor.id);
@@ -424,28 +424,28 @@
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixInfoCardLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
-          <p><span translate>digitalTwin.label.description</span>:</p>
+          <p><span [translate]="'digitalTwin.label.description'"></span>:</p>
           <p>{{ inflowSensor.properties.name }} ({{ inflowSensor.properties.type }})</p>
         </div>
       </div>
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixTimeLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
-          <p><span translate>digitalTwin.label.time</span>:</p>
+          <p><span [translate]="'digitalTwin.label.time'"></span>:</p>
           <p> {{ latestInflow()?.timestamp.format("DD.MM.YY, HH:mm") }} </p>
         </div>
       </div>
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixExchangeLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
-          <p><span translate>digitalTwin.label.flowRate</span>:</p>
+          <p><span [translate]="'digitalTwin.label.flowRate'"></span>:</p>
           <p> {{ latestInflow()?.volume }} {{ inflowSensor.properties.unit }}</p>
         </div>
       </div>
     </div>
   }
 
-  <p class="is-size-4 m-4" translate>digitalTwin.header.outflow</p>
+  <p class="is-size-4 m-4" [translate]="'digitalTwin.header.outflow'"></p>
   
   @for (outflowSensor of outflowSensors().features; track outflowSensor.id) {
     @let latestOutflow = this.getLatestOutflow(outflowSensor.id);
@@ -453,21 +453,21 @@
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixInfoCardLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
-          <p><span translate>digitalTwin.label.description</span>:</p>
+          <p><span [translate]="'digitalTwin.label.description'"></span>:</p>
           <p>{{ outflowSensor.properties.name }} ({{ outflowSensor.properties.type }})</p>
         </div>
       </div>
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixTimeLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
-          <p><span translate>digitalTwin.label.time</span>:</p>
+          <p><span [translate]="'digitalTwin.label.time'"></span>:</p>
           <p> {{ latestOutflow()?.timestamp.format("DD.MM.YY, HH:mm") }} </p>
         </div>
       </div>
       <div class="is-flex is-flex-direction-row">
         <ng-icon name="remixExchangeLine" size="2.5rem" class="mx-4" />
         <div class="is-flex is-flex-direction-column is-justify-content-center">
-          <p><span translate>digitalTwin.label.flowRate</span>:</p>
+          <p><span [translate]="'digitalTwin.label.flowRate'"></span>:</p>
           <p> {{ latestOutflow()?.volume }} {{ outflowSensor.properties.unit }}</p>
         </div>
       </div>

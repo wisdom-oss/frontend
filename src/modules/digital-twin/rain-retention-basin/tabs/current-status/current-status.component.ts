@@ -134,11 +134,10 @@ export class CurrentStatusComponent {
   readonly pavedArea: Signal<number> = computed(() => this.getSumOfArea(this.catchmentAreas(), "paved"));
   readonly unpavedArea: Signal<number> = computed(() => this.getSumOfArea(this.catchmentAreas(), "unpaved"));
 
-  private startOfToday = dayjs().set('h', 0).set('m', 0).set('s', 0);
-  private endOfToday = dayjs().set('h', 23).set('m', 59).set('s', 59);
-
-  readonly rainForecasts: Signal<RrbDigitalTwinService.RainForecast[]> = this.rrb.getRainForecasts(this.basinId(), 
-    this.startOfToday.format('YYYY-MM-DDTHH:mm:ss'), this.endOfToday.format('YYYY-MM-DDTHH:mm:ss'), '1hour');
+  private date = dayjs().format('YYYY-MM-DD');
+  private timezone = 'Europe/Berlin';
+  
+  readonly rainForecasts: Signal<RrbDigitalTwinService.RainForecast[]> = this.rrb.getRainForecasts(this.basinId(), this.timezone, this.date);
 
   protected rainForecastData = computed(() => this.transformRainForecasts(this.rainForecasts()));
 

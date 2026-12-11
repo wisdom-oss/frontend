@@ -18,9 +18,21 @@ de = "Abbrechen"
 en = "Confirm"
 de = "Bestätigen"
 
+[button.day]
+en = "Day"
+de = "Tag"
+
+[button.loadData]
+en = "Load Data"
+de = "Daten laden"
+
 [button.model]
 en = "Model"
 de = "Modell"
+
+[button.month]
+en = "Month"
+de = "Monat"
 
 [button.map]
 en = "Map"
@@ -42,6 +54,10 @@ de = "Halbautomatisch"
 en = "Start Simulation"
 de = "Simulation starten"
 
+[button.week]
+en = "Week"
+de = "Woche"
+
 [chart.probability]
 en = "Probability"
 de = "Wahrscheinlichkeit"
@@ -57,10 +73,6 @@ de = "Regenrückhaltebecken"
 [header.currentValues]
 en = "Current Values"
 de = "Aktuelle Messwerte"
-
-[header.daySelection]
-en = "Daily Course from"
-de = "Tagesverlauf vom"
 
 [header.drainage]
 en = "Drainage"
@@ -82,6 +94,10 @@ de = "Zufluss"
 en = "Outflow"
 de = "Abfluss"
 
+[header.period]
+en = "Period"
+de = "Zeitraum"
+
 [header.precipitation]
 en = "Precipitation"
 de = "Niederschlag"
@@ -97,6 +113,14 @@ de = "Simulationswerte"
 [header.simulationCourse]
 en = "Simulation Course"
 de = "Simulationsverlauf"
+
+[header.timeResolution]
+en = "Time Resolution"
+de = "Zeitliche Auflösung"
+
+[header.timeSelection]
+en = "Time Selection"
+de = "Zeitauswahl"
 
 [header.waterLevel]
 en = "Water Level"
@@ -114,6 +138,10 @@ de = "Regenvorhersage übernehmen"
 en = "Catchment area"
 de = "Einzugsgebiet"
 
+[label.choosePeriod]
+en = "Choose period"
+de = "Zeitraum auswählen"
+
 [label.chooseTime]
 en = "Choose time point"
 de = "Zeitpunkt wählen"
@@ -121,6 +149,10 @@ de = "Zeitpunkt wählen"
 [label.city]
 en = "City/Municipality"
 de = "Stadt/Gemeinde"
+
+[label.confirmSelection]
+en = "Confirm Selection"
+de = "Auswahl bestätigen"
 
 [label.description]
 en = "Description"

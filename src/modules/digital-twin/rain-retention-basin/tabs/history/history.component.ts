@@ -1,15 +1,75 @@
-import {Component} from "@angular/core";
+import {Component, computed, signal} from "@angular/core";
 import {TranslateDirective} from "@ngx-translate/core";
 import {ChartData} from "chart.js";
+import {DateRangePickerComponent} from "../../../common/date-range-picker/date-range-picker.component";
+
 
 import {ChartComponent} from "../../../common/chart/chart.component";
+import dayjs, { Dayjs } from "dayjs";
 
 @Component({
   selector: "rrb-history",
-  imports: [TranslateDirective, ChartComponent],
+  imports: [TranslateDirective, ChartComponent, DateRangePickerComponent],
   templateUrl: "./history.component.html",
 })
 export class HistoryComponent {
+  protected startDate = signal<Dayjs | null>(null);
+  protected endDate = signal<Dayjs | null>(null);
+  protected period = signal<null |'15 min' | '1 h' | '6 h' | '1 d'>(null);
+  readonly ready = computed(() =>  !!this.startDate() && !!this.endDate() && !!this.period());
+
+  protected periodMap = computed(() => {
+    let map = new Map<string, boolean>();
+
+    const startDate = this.startDate();
+    const endDate = this.endDate();
+
+    map.set('15 min', false);
+    map.set('1 h', false);
+    map.set('6 h', false);
+    map.set('1 d', false);
+
+    if (!startDate || !endDate) {
+      return map;
+    }
+
+    const numDays = endDate.diff(startDate, 'days') + 1;
+
+    if (numDays <= 2) {
+      map.set('15 min', true);
+      map.set('1 h', true);
+    } else if (numDays > 2 && numDays <= 7) {
+      map.set('1 h', true);
+      map.set('6 h', true);
+    } else if (numDays > 7 && numDays <= 50) {
+      map.set('6 h', true);
+      map.set('1 d', true);
+    } else {
+      map.set('1 d', true);
+    }
+
+    return map;
+  });
+
+  onDateRangeChange(dates: Date[]): void {
+    this.period.set(null);
+
+    if (dates.length === 2) {
+      const [startDate, endDate] = dates;
+
+      const startDayjs = dayjs(startDate).set('hour', 0).set('minute', 0).set('second', 0).set('millisecond', 0);
+      const endDayjs = dayjs(endDate).set('hour', 23).set('minute', 59).set('second', 59).set('millisecond', 999);
+
+      this.startDate.set(startDayjs);
+      this.endDate.set(endDayjs);
+    }
+  };
+
+  loadData(): void {
+
+  }
+
+
   dataWaterLevel: ChartData<"line", {x: string; y: number}[]> = {
     datasets: [
       {

@@ -54,6 +54,7 @@
     "chartjs-chart-error-bars": "^4.4.5",
     "dayjs": "^1.11.23",
     "dexie": "^4.4.6",
+    "flatpickr": "^4.6.13",
     "gravatar-gen": "^1.0.2",
     "gsap": "^3.15.0",
     "jwt-decode": "^4.0.0",

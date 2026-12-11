@@ -148,8 +148,8 @@ export class RainRetentionBasinService {
         );
     };
 
-    getRainForecasts(basinId: string, startTime: string, endTime: string, bucket: string) {
-        return signals.mapTo(this.rrb.fetchRainForecastsOfBasin(basinId, startTime, endTime, bucket),
+    getRainForecasts(basinId: string, timezone: string, date: string) {
+        return signals.mapTo(this.rrb.fetchRainForecastsOfBasin(basinId, timezone, date),
             (forecasts): RrbDigitalTwinService.RainForecast[] => {
                 return (forecasts ?? []).map(forecast => ({
                     rainStationId: forecast?.rainStationId ?? 0,
