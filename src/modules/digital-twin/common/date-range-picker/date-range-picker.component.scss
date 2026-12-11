@@ -15,7 +15,9 @@
 .flatpickr-day.inRange {
   background: #eff1fa;
   border-color: #eff1fa;
-  box-shadow: -5px 0 0 #eff1fa, 5px 0 0 #eff1fa;
+  box-shadow:
+    -5px 0 0 #eff1fa,
+    5px 0 0 #eff1fa;
 }
 
 .flatpickr-day:hover {

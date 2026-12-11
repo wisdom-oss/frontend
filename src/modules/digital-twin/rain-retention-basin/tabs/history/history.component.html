@@ -6,16 +6,25 @@
       <label class="label" [translate]="'digitalTwin.header.period'"></label>
 
       <div class="control">
-        <date-range-picker (dateRangeChange)="onDateRangeChange($event)"/>
+        <date-range-picker (dateRangeChange)="onDateRangeChange($event)" />
       </div>
     </div>
 
     <div class="field">
-      <label class="label" [translate]="'digitalTwin.header.timeResolution'"></label>
+      <label
+        class="label"
+        [translate]="'digitalTwin.header.timeResolution'"
+      ></label>
 
       <div class="buttons has-addons">
         @for (period of this.periodMap(); track period[0]) {
-          <button class="button" style="width: 5rem" [disabled]="!period[1]" (click)="this.period.set($any(period[0]))" [class.is-active]="this.period() === period[0]">
+          <button
+            class="button"
+            style="width: 5rem"
+            [disabled]="!period[1]"
+            (click)="this.period.set($any(period[0]))"
+            [class.is-active]="this.period() === period[0]"
+          >
             {{ period[0] }}
           </button>
         }
@@ -23,9 +32,18 @@
     </div>
 
     <div class="field">
-      <label class="label" [translate]="'digitalTwin.label.confirmSelection'"></label>
+      <label
+        class="label"
+        [translate]="'digitalTwin.label.confirmSelection'"
+      ></label>
 
-      <button class="button" style="width: 10rem" [translate]="'digitalTwin.button.loadData'" [disabled]="!ready()" (click)="loadData()"></button>
+      <button
+        class="button"
+        style="width: 10rem"
+        [translate]="'digitalTwin.button.loadData'"
+        [disabled]="!ready()"
+        (click)="loadData()"
+      ></button>
     </div>
   </div>
 

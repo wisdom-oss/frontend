@@ -5,8 +5,6 @@ import {CoreComponent} from "./core/core.component";
 import {permissionsGuard} from "./core/auth/permissions.guard";
 import {GreeterComponent} from "./core/greeter/greeter.component";
 import {BeWaterSmartComponent} from "./modules/be-water-smart/be-water-smart.component";
-import {BraintankComponent} from "./modules/digital-twin/braintank/braintank.component";
-import {braintankRoutes} from "./modules/digital-twin/braintank/routes";
 import {RainRetentionBasinComponent} from "./modules/digital-twin/rain-retention-basin/rain-retention-basin.component";
 import {rainRetentionBasinRoutes} from "./modules/digital-twin/rain-retention-basin/routes";
 import {DIGITAL_TWIN_SCOPES} from "./modules/digital-twin/scopes";

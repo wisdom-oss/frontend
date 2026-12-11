@@ -31,9 +31,17 @@
         [closeOnClick]="false"
       >
         <div class="py-1 px-2">
-          <p class="has-text-weight-bold is-size-6">{{ basin.properties.name }}</p>
-          <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.city'"></span>: {{ basin.properties.city }}</p>
-          <p class="has-text-weight-semi-bold is-size-7"><span [translate]="'digitalTwin.label.retentionVolume'"></span>: {{ basin.properties.maxVolume }} m³</p>
+          <p class="has-text-weight-bold is-size-6">
+            {{ basin.properties.name }}
+          </p>
+          <p class="has-text-weight-semi-bold is-size-7">
+            <span [translate]="'digitalTwin.label.city'"></span>:
+            {{ basin.properties.city }}
+          </p>
+          <p class="has-text-weight-semi-bold is-size-7">
+            <span [translate]="'digitalTwin.label.retentionVolume'"></span>:
+            {{ basin.properties.maxVolume }} m³
+          </p>
         </div>
       </mgl-popup>
     }

@@ -62,32 +62,45 @@ export class RainRetentionBasinService {
     );
   }
 
-    getLatestInflows(basinId: string) {
-        return signals.mapTo(this.rrb.fetchLatestInflows(basinId),
-            (inflows): RrbDigitalTwinService.Inflow[] => {
-                return (inflows ?? []).map(inflow => ({
-                    inflowSensorId: inflow?.inflowSensorId ?? 0,
-                    timestamp: inflow?.timestamp ?? dayjs(),
-                    volume: inflow?.volume ?? 0
-                }));
-            }
-        );  
-    };
+  getLatestInflows(basinId: string) {
+    return signals.mapTo(
+      this.rrb.fetchLatestInflows(basinId),
+      (inflows): RrbDigitalTwinService.Inflow[] => {
+        return (inflows ?? []).map(inflow => ({
+          inflowSensorId: inflow?.inflowSensorId ?? 0,
+          timestamp: inflow?.timestamp ?? dayjs(),
+          volume: inflow?.volume ?? 0,
+        }));
+      },
+    );
+  }
 
-    getThrottles(basinId: string) {
-        return signals.mapTo(this.rrb.fetchThrottlesOfBasin(basinId), 
-            (throttles): RrbDigitalTwinService.ThrottleFeatureCollection => ({
-                type: "FeatureCollection",
-                features: (throttles?.features ?? [])
-                .map(feature => ({
-                    type: "Feature",
-                    id: feature?.id ?? "",
-                    geometry: feature?.geometry ?? {type: "MultiLineString", coordinates: []},
-                    properties: feature?.properties ?? {basinId: 0, name: "", pipeDiameter: 0, pipeHeightBasin: 0, pipeHeightOutlet: 0, pipeLength: 0, localLossFactor: 0, roughness: 0},
-                })),
-            }),
-        );
-    };
+  getThrottles(basinId: string) {
+    return signals.mapTo(
+      this.rrb.fetchThrottlesOfBasin(basinId),
+      (throttles): RrbDigitalTwinService.ThrottleFeatureCollection => ({
+        type: "FeatureCollection",
+        features: (throttles?.features ?? []).map(feature => ({
+          type: "Feature",
+          id: feature?.id ?? "",
+          geometry: feature?.geometry ?? {
+            type: "MultiLineString",
+            coordinates: [],
+          },
+          properties: feature?.properties ?? {
+            basinId: 0,
+            name: "",
+            pipeDiameter: 0,
+            pipeHeightBasin: 0,
+            pipeHeightOutlet: 0,
+            pipeLength: 0,
+            localLossFactor: 0,
+            roughness: 0,
+          },
+        })),
+      }),
+    );
+  }
 
   getOutflowSensors(basinId: string) {
     return signals.mapTo(
@@ -109,45 +122,52 @@ export class RainRetentionBasinService {
     );
   }
 
-    getLatestOutflows(basinId: string) {
-        return signals.mapTo(this.rrb.fetchLatestOutflows(basinId),
-            (outflows): RrbDigitalTwinService.Outflow[] => {
-                return (outflows ?? []).map(outflow => ({
-                    outflowSensorId: outflow?.outflowSensorId ?? 0,
-                    timestamp: outflow?.timestamp ?? dayjs(),
-                    volume: outflow?.volume ?? 0
-                }));
-            }
-        );  
-    };
+  getLatestOutflows(basinId: string) {
+    return signals.mapTo(
+      this.rrb.fetchLatestOutflows(basinId),
+      (outflows): RrbDigitalTwinService.Outflow[] => {
+        return (outflows ?? []).map(outflow => ({
+          outflowSensorId: outflow?.outflowSensorId ?? 0,
+          timestamp: outflow?.timestamp ?? dayjs(),
+          volume: outflow?.volume ?? 0,
+        }));
+      },
+    );
+  }
 
-    getWaterLevelSensors(basinId: string) {
-        return signals.mapTo(this.rrb.fetchWaterLevelSensorsOfBasin(basinId), 
-            (sensors): RrbDigitalTwinService.WaterLevelSensorFeatureCollection => ({
-                type: "FeatureCollection",
-                features: (sensors?.features ?? [])
-                .map(feature => ({
-                    type: "Feature",
-                    id: feature?.id ?? "",
-                    geometry: feature?.geometry ?? {type: "Point", coordinates: []},
-                    properties: feature?.properties ?? {basinId: 0, name: "", type: "", unit: ""},
-                })),
-            }),
-        );
-    };
+  getWaterLevelSensors(basinId: string) {
+    return signals.mapTo(
+      this.rrb.fetchWaterLevelSensorsOfBasin(basinId),
+      (sensors): RrbDigitalTwinService.WaterLevelSensorFeatureCollection => ({
+        type: "FeatureCollection",
+        features: (sensors?.features ?? []).map(feature => ({
+          type: "Feature",
+          id: feature?.id ?? "",
+          geometry: feature?.geometry ?? {type: "Point", coordinates: []},
+          properties: feature?.properties ?? {
+            basinId: 0,
+            name: "",
+            type: "",
+            unit: "",
+          },
+        })),
+      }),
+    );
+  }
 
-    getLatestWaterLevels(basinId: string) {
-        return signals.mapTo(this.rrb.fetchLatestWaterLevels(basinId),
-            (waterLevels): RrbDigitalTwinService.WaterLevel[] => {
-                return (waterLevels ?? []).map(waterLevel => ({
-                    waterLevelSensorId: waterLevel?.waterLevelSensorId ?? 0,
-                    timestamp: waterLevel?.timestamp ?? dayjs(),
-                    level: waterLevel?.level ?? 0,
-                    volume: waterLevel?.volume ?? 0
-                }));
-            }
-        );  
-    };
+  getLatestWaterLevels(basinId: string) {
+    return signals.mapTo(
+      this.rrb.fetchLatestWaterLevels(basinId),
+      (waterLevels): RrbDigitalTwinService.WaterLevel[] => {
+        return (waterLevels ?? []).map(waterLevel => ({
+          waterLevelSensorId: waterLevel?.waterLevelSensorId ?? 0,
+          timestamp: waterLevel?.timestamp ?? dayjs(),
+          level: waterLevel?.level ?? 0,
+          volume: waterLevel?.volume ?? 0,
+        }));
+      },
+    );
+  }
 
   getNearestRainStation(basinId: string) {
     return signals.mapTo(
@@ -166,27 +186,29 @@ export class RainRetentionBasinService {
     );
   }
 
-    getLatestRain(basinId: string) {
-        return signals.mapTo(this.rrb.fetchLatestRain(basinId),
-            (rain): RrbDigitalTwinService.Rain => ({
-                rainStationId: rain?.rainStationId ?? 0,
-                timestamp: rain?.timestamp ?? dayjs(),
-                value: rain?.value ?? 0
-            }),
-        );
-    };
+  getLatestRain(basinId: string) {
+    return signals.mapTo(
+      this.rrb.fetchLatestRain(basinId),
+      (rain): RrbDigitalTwinService.Rain => ({
+        rainStationId: rain?.rainStationId ?? 0,
+        timestamp: rain?.timestamp ?? dayjs(),
+        value: rain?.value ?? 0,
+      }),
+    );
+  }
 
-    getRainForecasts(basinId: string, timezone: string, date: string) {
-        return signals.mapTo(this.rrb.fetchRainForecastsOfBasin(basinId, timezone, date),
-            (forecasts): RrbDigitalTwinService.RainForecast[] => {
-                return (forecasts ?? []).map(forecast => ({
-                    rainStationId: forecast?.rainStationId ?? 0,
-                    modelrunTime: forecast?.modelrunTime ?? dayjs(),
-                    precipitationUnit: forecast?.precipitationUnit ?? "",
-                    probabilityUnit: forecast?.probabilityUnit ?? "",
-                    rainForecastHourly: forecast?.rainForecastHourly ?? []
-                }));
-            }
-        );
-    };
+  getRainForecasts(basinId: string, timezone: string, date: string) {
+    return signals.mapTo(
+      this.rrb.fetchRainForecastsOfBasin(basinId, timezone, date),
+      (forecasts): RrbDigitalTwinService.RainForecast[] => {
+        return (forecasts ?? []).map(forecast => ({
+          rainStationId: forecast?.rainStationId ?? 0,
+          modelrunTime: forecast?.modelrunTime ?? dayjs(),
+          precipitationUnit: forecast?.precipitationUnit ?? "",
+          probabilityUnit: forecast?.probabilityUnit ?? "",
+          rainForecastHourly: forecast?.rainForecastHourly ?? [],
+        }));
+      },
+    );
+  }
 }
