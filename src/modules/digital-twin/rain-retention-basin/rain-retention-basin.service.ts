@@ -1,49 +1,66 @@
-import { inject, Injectable } from "@angular/core";
-import { RrbDigitalTwinService } from "../../../api/rrb-digital-twin.service";
-import { signals } from "../../../common/signals";
+import {inject, Injectable} from "@angular/core";
 import dayjs from "dayjs";
 
+import {RrbDigitalTwinService} from "../../../api/rrb-digital-twin.service";
+import {signals} from "../../../common/signals";
+
 @Injectable({
-    providedIn: "root",
+  providedIn: "root",
 })
 export class RainRetentionBasinService {
-    private rrb = inject(RrbDigitalTwinService);
+  private rrb = inject(RrbDigitalTwinService);
 
-    readonly basins = this.rrb.fetchBasins();
+  readonly basins = this.rrb.fetchBasins();
 
-    getBasinById(currentId: string) {
-        return this.basins()?.features.find(basin => basin.id === currentId);
-    };
+  getBasinById(currentId: string) {
+    return this.basins()?.features.find(basin => basin.id === currentId);
+  }
 
-    getCatchmentAreas(basinId: string) {
-        return signals.mapTo(this.rrb.fetchCatchmentAreasOfBasin(basinId), 
-            (catchmentAreas): RrbDigitalTwinService.CatchmentAreaFeatureCollection => ({
-                type: "FeatureCollection",
-                features: (catchmentAreas?.features ?? [])
-                .map(feature => ({
-                    type: "Feature",
-                    id: feature?.id ?? "",
-                    geometry: feature?.geometry ?? {type: "GeometryCollection", coordinates: []},
-                    properties: feature?.properties ?? {basinId: 0, name: "", area: 0, pavedArea: 0, unpavedArea: 0},
-                })),
-            }),
-        );
-    };
+  getCatchmentAreas(basinId: string) {
+    return signals.mapTo(
+      this.rrb.fetchCatchmentAreasOfBasin(basinId),
+      (
+        catchmentAreas,
+      ): RrbDigitalTwinService.CatchmentAreaFeatureCollection => ({
+        type: "FeatureCollection",
+        features: (catchmentAreas?.features ?? []).map(feature => ({
+          type: "Feature",
+          id: feature?.id ?? "",
+          geometry: feature?.geometry ?? {
+            type: "GeometryCollection",
+            coordinates: [],
+          },
+          properties: feature?.properties ?? {
+            basinId: 0,
+            name: "",
+            area: 0,
+            pavedArea: 0,
+            unpavedArea: 0,
+          },
+        })),
+      }),
+    );
+  }
 
-    getInflowSensors(basinId: string) {
-        return signals.mapTo(this.rrb.fetchInflowSensorsOfBasin(basinId), 
-            (sensors): RrbDigitalTwinService.InflowSensorFeatureCollection => ({
-                type: "FeatureCollection",
-                features: (sensors?.features ?? [])
-                .map(feature => ({
-                    type: "Feature",
-                    id: feature?.id ?? "",
-                    geometry: feature?.geometry ?? {type: "Point", coordinates: []},
-                    properties: feature?.properties ?? {catchmentAreaId: 0, name: "", type: "", unit: ""},
-                })),
-            }),
-        );
-    };
+  getInflowSensors(basinId: string) {
+    return signals.mapTo(
+      this.rrb.fetchInflowSensorsOfBasin(basinId),
+      (sensors): RrbDigitalTwinService.InflowSensorFeatureCollection => ({
+        type: "FeatureCollection",
+        features: (sensors?.features ?? []).map(feature => ({
+          type: "Feature",
+          id: feature?.id ?? "",
+          geometry: feature?.geometry ?? {type: "Point", coordinates: []},
+          properties: feature?.properties ?? {
+            catchmentAreaId: 0,
+            name: "",
+            type: "",
+            unit: "",
+          },
+        })),
+      }),
+    );
+  }
 
     getLatestInflows(basinId: string) {
         return signals.mapTo(this.rrb.fetchLatestInflows(basinId),
@@ -72,20 +89,25 @@ export class RainRetentionBasinService {
         );
     };
 
-    getOutflowSensors(basinId: string) {
-        return signals.mapTo(this.rrb.fetchOutflowSensorsOfBasin(basinId), 
-            (sensors): RrbDigitalTwinService.OutflowSensorFeatureCollection => ({
-                type: "FeatureCollection",
-                features: (sensors?.features ?? [])
-                .map(feature => ({
-                    type: "Feature",
-                    id: feature?.id ?? "",
-                    geometry: feature?.geometry ?? {type: "Point", coordinates: []},
-                    properties: feature?.properties ?? {catchmentAreaId: 0, name: "", type: "", unit: ""},
-                })),
-            }),
-        );
-    };
+  getOutflowSensors(basinId: string) {
+    return signals.mapTo(
+      this.rrb.fetchOutflowSensorsOfBasin(basinId),
+      (sensors): RrbDigitalTwinService.OutflowSensorFeatureCollection => ({
+        type: "FeatureCollection",
+        features: (sensors?.features ?? []).map(feature => ({
+          type: "Feature",
+          id: feature?.id ?? "",
+          geometry: feature?.geometry ?? {type: "Point", coordinates: []},
+          properties: feature?.properties ?? {
+            catchmentAreaId: 0,
+            name: "",
+            type: "",
+            unit: "",
+          },
+        })),
+      }),
+    );
+  }
 
     getLatestOutflows(basinId: string) {
         return signals.mapTo(this.rrb.fetchLatestOutflows(basinId),
@@ -127,16 +149,22 @@ export class RainRetentionBasinService {
         );  
     };
 
-    getNearestRainStation(basinId: string) {
-        return signals.mapTo(this.rrb.fetchNearestRainStationOfBasin(basinId), 
-            (station): RrbDigitalTwinService.RainStationFeature => ({
-                type: "Feature",
-                id: station?.id ?? "",
-                geometry: station?.geometry ?? {type: "Point", coordinates: []},
-                properties: station?.properties ?? {name: "", type: "", unit: "", city: ""},
-            }),
-        );
-    };
+  getNearestRainStation(basinId: string) {
+    return signals.mapTo(
+      this.rrb.fetchNearestRainStationOfBasin(basinId),
+      (station): RrbDigitalTwinService.RainStationFeature => ({
+        type: "Feature",
+        id: station?.id ?? "",
+        geometry: station?.geometry ?? {type: "Point", coordinates: []},
+        properties: station?.properties ?? {
+          name: "",
+          type: "",
+          unit: "",
+          city: "",
+        },
+      }),
+    );
+  }
 
     getLatestRain(basinId: string) {
         return signals.mapTo(this.rrb.fetchLatestRain(basinId),

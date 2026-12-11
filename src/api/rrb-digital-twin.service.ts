@@ -1,36 +1,43 @@
 import {Injectable} from "@angular/core";
+import dayjs, {Dayjs} from "dayjs";
+import {Geometry} from "geojson";
+import typia from "typia";
 
 import {api} from "../common/api";
-import typia from "typia";
-import {Geometry} from "geojson";
-import dayjs, { Dayjs } from "dayjs";
 
 const URL = "/api/rrb-digital-twin" as const;
 
 @Injectable({
-    providedIn: "root"
+  providedIn: "root",
 })
 export class RrbDigitalTwinService extends api.service(URL) {
-    fetchBasins(): api.Signal<RrbDigitalTwinService.BasinFeatureCollection> {
-        return api.resource({
-            url: `${URL}/v1/get-basins`,
-            validate: typia.createValidate<RrbDigitalTwinService.BasinFeatureCollection>()
-        });
-    };
+  fetchBasins(): api.Signal<RrbDigitalTwinService.BasinFeatureCollection> {
+    return api.resource({
+      url: `${URL}/v1/get-basins`,
+      validate:
+        typia.createValidate<RrbDigitalTwinService.BasinFeatureCollection>(),
+    });
+  }
 
-    fetchCatchmentAreasOfBasin(basinId: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.CatchmentAreaFeatureCollection> {
-        return api.resource({
-            url: `${URL}/v1/get-catchment-areas-of-basin?id=${basinId}`,
-            validate: typia.createValidate<RrbDigitalTwinService.CatchmentAreaFeatureCollection>()
-        });
-    };
+  fetchCatchmentAreasOfBasin(
+    basinId: api.RequestSignal<string>,
+  ): api.Signal<RrbDigitalTwinService.CatchmentAreaFeatureCollection> {
+    return api.resource({
+      url: `${URL}/v1/get-catchment-areas-of-basin?id=${basinId}`,
+      validate:
+        typia.createValidate<RrbDigitalTwinService.CatchmentAreaFeatureCollection>(),
+    });
+  }
 
-    fetchThrottlesOfBasin(basinId: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.ThrottleFeatureCollection> {
-        return api.resource({
-            url: `${URL}/v1/get-throttles-of-basin?id=${basinId}`,
-            validate: typia.createValidate<RrbDigitalTwinService.ThrottleFeatureCollection>()
-        });
-    };
+  fetchThrottlesOfBasin(
+    basinId: api.RequestSignal<string>,
+  ): api.Signal<RrbDigitalTwinService.ThrottleFeatureCollection> {
+    return api.resource({
+      url: `${URL}/v1/get-throttles-of-basin?id=${basinId}`,
+      validate:
+        typia.createValidate<RrbDigitalTwinService.ThrottleFeatureCollection>(),
+    });
+  }
 
     fetchInflowSensorsOfBasin(basinId: api.RequestSignal<string>): api.Signal<RrbDigitalTwinService.InflowSensorFeatureCollection> {
         return api.resource({
@@ -145,46 +152,46 @@ export class RrbDigitalTwinService extends api.service(URL) {
 }
 
 export namespace RrbDigitalTwinService {
-    export type BasinFeatureCollection = {
-        type: "FeatureCollection";
-        features: BasinFeature[];
-    };
+  export type BasinFeatureCollection = {
+    type: "FeatureCollection";
+    features: BasinFeature[];
+  };
 
-    export type BasinFeature = {
-        type: "Feature";
-        id: string;
-        geometry: Geometry;
-        properties: {
-            city: string;
-            maxSurfaceArea: number;
-            maxVolume: number;
-            name: string;
-            soleArea: number;
-        };
+  export type BasinFeature = {
+    type: "Feature";
+    id: string;
+    geometry: Geometry;
+    properties: {
+      city: string;
+      maxSurfaceArea: number;
+      maxVolume: number;
+      name: string;
+      soleArea: number;
     };
+  };
 
-    export type CatchmentAreaFeatureCollection = {
-        type: "FeatureCollection";
-        features: CatchmentAreaFeature[];
-    };
+  export type CatchmentAreaFeatureCollection = {
+    type: "FeatureCollection";
+    features: CatchmentAreaFeature[];
+  };
 
-    export type CatchmentAreaFeature = {
-        type: "Feature";
-        id: string;
-        geometry: Geometry;
-        properties: {
-            basinId: number;
-            name: string;
-            area: number;
-            pavedArea: number;
-            unpavedArea: number;
-        };
+  export type CatchmentAreaFeature = {
+    type: "Feature";
+    id: string;
+    geometry: Geometry;
+    properties: {
+      basinId: number;
+      name: string;
+      area: number;
+      pavedArea: number;
+      unpavedArea: number;
     };
+  };
 
-    export type InflowSensorFeatureCollection = {
-        type: "FeatureCollection";
-        features: InflowSensorFeature[];
-    };
+  export type InflowSensorFeatureCollection = {
+    type: "FeatureCollection";
+    features: InflowSensorFeature[];
+  };
 
     export type InflowSensorFeature = {
         type: "Feature";
@@ -204,31 +211,31 @@ export namespace RrbDigitalTwinService {
         volume: number;
     };
 
-    export type ThrottleFeatureCollection = {
-        type: "FeatureCollection";
-        features: ThrottleFeature[];
-    };
+  export type ThrottleFeatureCollection = {
+    type: "FeatureCollection";
+    features: ThrottleFeature[];
+  };
 
-    export type ThrottleFeature = {
-        type: "Feature";
-        id: string;
-        geometry: Geometry;
-        properties: {
-            basinId: number;
-            name: string;
-            pipeDiameter: number;
-            pipeHeightBasin: number;
-            pipeHeightOutlet: number;
-            pipeLength: number;
-            localLossFactor: number;
-            roughness: number;
-        };
+  export type ThrottleFeature = {
+    type: "Feature";
+    id: string;
+    geometry: Geometry;
+    properties: {
+      basinId: number;
+      name: string;
+      pipeDiameter: number;
+      pipeHeightBasin: number;
+      pipeHeightOutlet: number;
+      pipeLength: number;
+      localLossFactor: number;
+      roughness: number;
     };
+  };
 
-    export type OutflowSensorFeatureCollection = {
-        type: "FeatureCollection";
-        features: OutflowSensorFeature[];
-    };
+  export type OutflowSensorFeatureCollection = {
+    type: "FeatureCollection";
+    features: OutflowSensorFeature[];
+  };
 
     export type OutflowSensorFeature = {
         type: "Feature";
@@ -248,41 +255,41 @@ export namespace RrbDigitalTwinService {
         volume: number;
     };
 
-    export type WaterLevelSensorFeatureCollection = {
-        type: "FeatureCollection";
-        features: WaterLevelSensorFeature[];
-    };
+  export type WaterLevelSensorFeatureCollection = {
+    type: "FeatureCollection";
+    features: WaterLevelSensorFeature[];
+  };
 
-    export type WaterLevelSensorFeature = {
-        type: "Feature";
-        id: string;
-        geometry: Geometry;
-        properties: {
-            basinId: number;
-            name: string;
-            type: string;
-            unit: string;
-        };
+  export type WaterLevelSensorFeature = {
+    type: "Feature";
+    id: string;
+    geometry: Geometry;
+    properties: {
+      basinId: number;
+      name: string;
+      type: string;
+      unit: string;
     };
+  };
 
-    export type WaterLevel = {
-        waterLevelSensorId: number;
-        timestamp: Dayjs;
-        level: number;
-        volume: number;
-    };
+  export type WaterLevel = {
+    waterLevelSensorId: number;
+    timestamp: Dayjs;
+    level: number;
+    volume: number;
+  };
 
-    export type RainStationFeature = {
-        type: "Feature";
-        id: string;
-        geometry: Geometry;
-        properties: {
-            name: string;
-            type: string;
-            unit: string;
-            city: string;
-        };
+  export type RainStationFeature = {
+    type: "Feature";
+    id: string;
+    geometry: Geometry;
+    properties: {
+      name: string;
+      type: string;
+      unit: string;
+      city: string;
     };
+  };
 
     export type Rain = {
         rainStationId: number;

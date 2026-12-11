@@ -32,10 +32,10 @@ import {LngLatLike, StyleSpecification} from "maplibre-gl";
 import { map } from "rxjs";
 import { MapComponent, GeoJSONSourceComponent, LayerComponent, PopupComponent } from "@maplibre/ngx-maplibre-gl";
 
+import {RrbDigitalTwinService} from "../../../../../api/rrb-digital-twin.service";
 import colorful from "../../../../../assets/map/styles/colorful.json";
 import {CarouselComponent} from "../../../common/carousel/carousel.component";
 import {ModelViewComponent} from "../../model-view/model-view.component";
-import {RrbDigitalTwinService} from "../../../../../api/rrb-digital-twin.service";
 import {RainRetentionBasinService} from "../../rain-retention-basin.service";
 import { centerOfMass } from "@turf/turf";
 import dayjs from "dayjs";
@@ -80,7 +80,7 @@ import { ChartRainForecastComponent } from "../../../common/chart-rain-forecast/
   ],
 })
 export class CurrentStatusComponent {
-  private rrb= inject(RainRetentionBasinService);
+  private rrb = inject(RainRetentionBasinService);
   private route = inject(ActivatedRoute);
   private translateService = inject(TranslateService);
 
@@ -92,11 +92,12 @@ export class CurrentStatusComponent {
   );
 
   protected basinId: Signal<string> = toSignal(
-    this.route.queryParams.pipe(map(params => params['id'])),
-    { initialValue: "" }
+    this.route.queryParams.pipe(map(params => params["id"])),
+    {initialValue: ""},
   );
 
-  readonly basin: Signal<RrbDigitalTwinService.BasinFeature | undefined> = computed(() => this.rrb.getBasinById(this.basinId()));
+  readonly basin: Signal<RrbDigitalTwinService.BasinFeature | undefined> =
+    computed(() => this.rrb.getBasinById(this.basinId()));
 
   readonly catchmentAreas: Signal<RrbDigitalTwinService.CatchmentAreaFeatureCollection> = this.rrb.getCatchmentAreas(this.basinId());
   protected hoveredCatchmentArea = signal<RrbDigitalTwinService.CatchmentAreaFeature | null>(null);
@@ -127,12 +128,18 @@ export class CurrentStatusComponent {
 
   readonly latestRain: Signal<RrbDigitalTwinService.Rain> = this.rrb.getLatestRain(this.basinId());
 
-  readonly city = computed (() => this.basin()?.properties.city ?? "");
-  readonly name = computed (() => this.basin()?.properties.name ?? "");
+  readonly city = computed(() => this.basin()?.properties.city ?? "");
+  readonly name = computed(() => this.basin()?.properties.name ?? "");
   readonly volume = computed(() => this.basin()?.properties.maxVolume ?? 0);
-  readonly catchmentArea: Signal<number> = computed(() => this.getSumOfArea(this.catchmentAreas(), "all"));
-  readonly pavedArea: Signal<number> = computed(() => this.getSumOfArea(this.catchmentAreas(), "paved"));
-  readonly unpavedArea: Signal<number> = computed(() => this.getSumOfArea(this.catchmentAreas(), "unpaved"));
+  readonly catchmentArea: Signal<number> = computed(() =>
+    this.getSumOfArea(this.catchmentAreas(), "all"),
+  );
+  readonly pavedArea: Signal<number> = computed(() =>
+    this.getSumOfArea(this.catchmentAreas(), "paved"),
+  );
+  readonly unpavedArea: Signal<number> = computed(() =>
+    this.getSumOfArea(this.catchmentAreas(), "unpaved"),
+  );
 
   private date = dayjs().format('YYYY-MM-DD');
   private timezone = 'Europe/Berlin';
@@ -193,46 +200,57 @@ export class CurrentStatusComponent {
     }
   }
 
-  private splitGeometryCollection(catchmentAreas: RrbDigitalTwinService.CatchmentAreaFeatureCollection, types: string[]) : RrbDigitalTwinService.CatchmentAreaFeatureCollection {
-    let result: RrbDigitalTwinService.CatchmentAreaFeature[]= [];
+  private splitGeometryCollection(
+    catchmentAreas: RrbDigitalTwinService.CatchmentAreaFeatureCollection,
+    types: string[],
+  ): RrbDigitalTwinService.CatchmentAreaFeatureCollection {
+    let result: RrbDigitalTwinService.CatchmentAreaFeature[] = [];
 
-    catchmentAreas.features.forEach((feature) => {
-      const geometries = feature.geometry.type === "GeometryCollection"
-        ? feature.geometry.geometries
-        : [feature.geometry];
+    catchmentAreas.features.forEach(feature => {
+      const geometries =
+        feature.geometry.type === "GeometryCollection"
+          ? feature.geometry.geometries
+          : [feature.geometry];
 
-      geometries.forEach((geometry) => {
+      geometries.forEach(geometry => {
         if (types.includes(geometry.type)) {
-          result = result.concat([{
-                  type: "Feature",
-                  id: feature.id,
-                  geometry: geometry,
-                  properties: { ... feature.properties}
-              }]);
+          result = result.concat([
+            {
+              type: "Feature",
+              id: feature.id,
+              geometry: geometry,
+              properties: {...feature.properties},
+            },
+          ]);
         }
       });
     });
 
     return {
-        type: "FeatureCollection",
-        features: result
-    }
-  };
+      type: "FeatureCollection",
+      features: result,
+    };
+  }
 
-  private getSumOfArea(catchmentAreas: RrbDigitalTwinService.CatchmentAreaFeatureCollection, type: string) : number {
+  private getSumOfArea(
+    catchmentAreas: RrbDigitalTwinService.CatchmentAreaFeatureCollection,
+    type: string,
+  ): number {
     const features = catchmentAreas.features;
 
     let sum = 0;
 
-    switch(type) {
-      case "all": 
-        features.forEach((feature) => sum = sum + feature.properties.area);
+    switch (type) {
+      case "all":
+        features.forEach(feature => (sum = sum + feature.properties.area));
         break;
       case "paved":
-        features.forEach((feature) => sum = sum + feature.properties.pavedArea);
+        features.forEach(feature => (sum = sum + feature.properties.pavedArea));
         break;
       case "unpaved":
-        features.forEach((feature) => sum = sum + feature.properties.unpavedArea);
+        features.forEach(
+          feature => (sum = sum + feature.properties.unpavedArea),
+        );
         break;
       default:
         break;
