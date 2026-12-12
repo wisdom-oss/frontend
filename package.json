@@ -50,7 +50,7 @@
     "bulma-slider": "github:fatcarter/bulma-slider#slider-js",
     "bulma-switch": "github:deather/bulma-switch",
     "bulma-v1-tooltip": "^1.0.2",
-    "chart.js": "^4.6.1",
+    "chart.js": "^4.6.2",
     "chartjs-chart-error-bars": "^4.4.5",
     "dayjs": "^1.11.23",
     "dexie": "^4.4.7",
